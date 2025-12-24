@@ -26,14 +26,21 @@
     };
 
 
+#   programs.fish = {
+#   enable = true;
+# shellAliases = {
+#       nrs = "sudo nixos-rebuild switch --flake ~/nixos-dotfiles#jfsmb-nixos";
+#             # sudo nixos-rebuild switch --flake ~/nixos-dotfiles#jfsmb-nixos
+#     };
+#   };
+
   # Enable bash (required)
   programs.bash = {
-  enable = true;
-shellAliases = {
-      nrs = "sudo nixos-rebuild switch --flake ~/nixos-dotfiles#jfsmb-nixos";
-            # This works when run in terminal, but nrs alias does not?
+   enable = true;
+# shellAliases = {
+      # nrs = "sudo nixos-rebuild switch --flake ~/nixos-dotfiles#jfsmb-nixos";
             # sudo nixos-rebuild switch --flake ~/nixos-dotfiles#jfsmb-nixos
-    };
+    # };
   };
 
   programs.git.enable = true;
