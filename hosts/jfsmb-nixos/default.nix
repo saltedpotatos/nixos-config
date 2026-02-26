@@ -12,6 +12,9 @@
   networking.nameservers = ["100.100.100.100" "1.1.1.1" "8.8.8.8"];
   networking.search = ["leopard-elevator.ts.net"];
 
+
+  networking.firewall.allowedTCPPorts = [ 1884 8080 ];
+
   services.tailscale.enable = true;
 
   # Define user account
@@ -19,7 +22,7 @@
     isNormalUser = true;
     shell = pkgs.fish;
     description = "Michael";
-    extraGroups = [ "networkmanager" "wheel" "libvirtd" "gamemode" ];
+    extraGroups = [ "networkmanager" "wheel" "libvirtd" "gamemode" "dialout" ];
     packages = with pkgs; [
       kdePackages.kate
       neovim

@@ -7,8 +7,7 @@ in { pkgs, lib, config, ... }: {
   options.vfio.enable = with lib;
     mkEnableOption "Configure the machine for VFIO";
 
-  config = let cfg = config.vfio;
-  in {
+  config = lib.mkIf config.vfio.enable {
     boot = {
       initrd.kernelModules = [
         "vfio_pci"
@@ -19,12 +18,14 @@ in { pkgs, lib, config, ... }: {
         "amdgpu"
       ];
 
-      kernelParams = [
-        # enable IOMMU
-        "amd_iommu=on"
-      ] ++ lib.optional cfg.enable
-        # isolate the GPU
-        ("vfio-pci.ids=" + lib.concatStringsSep "," gpuIDs);
+      # Kernel 6.0+ requires modprobe configuration for vfio-pci binding
+      # The kernel parameter method (vfio-pci.ids=) is no longer sufficient
+      extraModprobeConfig = ''
+        # Force vfio-pci to load before amdgpu to prevent race condition
+        softdep amdgpu pre: vfio-pci
+        # Bind discrete GPU to vfio-pci (replaces vfio-pci.ids= kernel param)
+        options vfio-pci ids=${lib.concatStringsSep "," gpuIDs}
+      '';
     };
 
     hardware.opengl.enable = true;
