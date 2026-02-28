@@ -1,6 +1,11 @@
 { config, lib, pkgs, ... }:
 
 {
+
+  #Elementary Installer
+  # services.xserver.displayManager.lightdm.enable = true;
+  # services.desktopManager.pantheon.enable = true;
+
   # Enable SDDM display manager
   services.displayManager.sddm.enable = true;
 

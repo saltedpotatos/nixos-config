@@ -34,6 +34,10 @@ in
     usbutils
     pciutils
 
+    _1password-gui
+    _1password-cli
+
+
 
   ];
 
