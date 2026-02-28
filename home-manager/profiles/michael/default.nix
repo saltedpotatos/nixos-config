@@ -9,7 +9,6 @@
   imports = [
     ../../modules/fish.nix
     ../../modules/nvim.nix
-    # ../../modules/hyprland.nix
     ../../modules/dotfiles.nix
     ../../modules/virt-manager.nix
     ../../modules/xdg.nix
@@ -19,28 +18,9 @@
   home.username = "michael";
   home.homeDirectory = "/home/michael";
 
-
-    xdg.configFile."nvim" = {
-        source = create_symlink "${dotfiles}/nvim";
-        recursive = true;
-    };
-
-
-#   programs.fish = {
-#   enable = true;
-# shellAliases = {
-#       nrs = "sudo nixos-rebuild switch --flake ~/nixos-dotfiles#jfsmb-nixos";
-#             # sudo nixos-rebuild switch --flake ~/nixos-dotfiles#jfsmb-nixos
-#     };
-#   };
-
   # Enable bash (required)
   programs.bash = {
    enable = true;
-# shellAliases = {
-      # nrs = "sudo nixos-rebuild switch --flake ~/nixos-dotfiles#jfsmb-nixos";
-            # sudo nixos-rebuild switch --flake ~/nixos-dotfiles#jfsmb-nixos
-    # };
   };
 
   programs.git.enable = true;
