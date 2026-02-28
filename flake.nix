@@ -34,9 +34,9 @@
           ./modules/core/services.nix
 
           # Hardware modules
-          ./modules/hardware/amd_gpu.nix
-          ./modules/hardware/audio.nix
-          ./modules/hardware/opengl.nix
+          ./modules/system/services.nix
+          ./modules/system/audio.nix
+          ./modules/system/opengl.nix
           # ./modules/hardware/peripherals.nix
 
           # Desktop modules

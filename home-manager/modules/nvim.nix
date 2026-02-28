@@ -361,9 +361,60 @@
       };
     };
 
-    # ── Custom keymaps ────────────────────────────────────────────────
-    # Translated from lua/plugins/extend-mini-files.lua
+    # ── Keymaps ────────────────────────────────────────────────
     keymaps = [
+    # ── Window navigation ────────────────────────────────────────────
+    { mode = "n"; key = "<C-h>"; action = "<C-w>h"; options.desc = "Go to left window"; }
+    { mode = "n"; key = "<C-j>"; action = "<C-w>j"; options.desc = "Go to lower window"; }
+    { mode = "n"; key = "<C-k>"; action = "<C-w>k"; options.desc = "Go to upper window"; }
+    { mode = "n"; key = "<C-l>"; action = "<C-w>l"; options.desc = "Go to right window"; }
+    
+    # ── Window resize ────────────────────────────────────────────────
+    { mode = "n"; key = "<C-Up>";    action = "<cmd>resize +2<cr>";          options.desc = "Increase window height"; }
+    { mode = "n"; key = "<C-Down>";  action = "<cmd>resize -2<cr>";          options.desc = "Decrease window height"; }
+    { mode = "n"; key = "<C-Left>";  action = "<cmd>vertical resize -2<cr>"; options.desc = "Decrease window width"; }
+    { mode = "n"; key = "<C-Right>"; action = "<cmd>vertical resize +2<cr>"; options.desc = "Increase window width"; }
+    
+    # ── Window management ────────────────────────────────────────────
+    { mode = "n"; key = "<leader>ww"; action = "<C-w>p";        options.desc = "Other window"; }
+    { mode = "n"; key = "<leader>wd"; action = "<C-w>c";        options.desc = "Delete window"; }
+    { mode = "n"; key = "<leader>-";  action = "<C-w>s";        options.desc = "Split window below"; }
+    { mode = "n"; key = "<leader>|";  action = "<C-w>v";        options.desc = "Split window right"; }
+    
+    # ── Buffer navigation ────────────────────────────────────────────
+    { mode = "n"; key = "<S-h>"; action = "<cmd>bprevious<cr>"; options.desc = "Prev buffer"; }
+    { mode = "n"; key = "<S-l>"; action = "<cmd>bnext<cr>";     options.desc = "Next buffer"; }
+    { mode = "n"; key = "[b";    action = "<cmd>bprevious<cr>"; options.desc = "Prev buffer"; }
+    { mode = "n"; key = "]b";    action = "<cmd>bnext<cr>";     options.desc = "Next buffer"; }
+    
+    # ── Buffer management ────────────────────────────────────────────
+    {
+      mode = "n";
+      key = "<leader>bd";
+      action.__raw = "function() require('mini.bufremove').delete(0, false) end";
+      options.desc = "Delete buffer";
+    }
+    {
+      mode = "n";
+      key = "<leader>bD";
+      action.__raw = "function() require('mini.bufremove').delete(0, true) end";
+      options.desc = "Delete buffer (force)";
+    }
+    
+    # ── Move lines ───────────────────────────────────────────────────
+    { mode = "n"; key = "<A-j>"; action = "<cmd>m .+1<cr>==";       options.desc = "Move line down"; }
+    { mode = "n"; key = "<A-k>"; action = "<cmd>m .-2<cr>==";       options.desc = "Move line up"; }
+    { mode = "i"; key = "<A-j>"; action = "<esc><cmd>m .+1<cr>==gi"; options.desc = "Move line down"; }
+    { mode = "i"; key = "<A-k>"; action = "<esc><cmd>m .-2<cr>==gi"; options.desc = "Move line up"; }
+    { mode = "v"; key = "<A-j>"; action = ":m '>+1<cr>gv=gv";       options.desc = "Move line down"; }
+    { mode = "v"; key = "<A-k>"; action = ":m '<-2<cr>gv=gv";       options.desc = "Move line up"; }
+    
+    # ── Misc (LazyVim defaults) ───────────────────────────────────────
+    { mode = "n"; key = "<leader>qq"; action = "<cmd>qa<cr>";        options.desc = "Quit all"; }
+    { mode = "n"; key = "<esc>";      action = "<cmd>noh<cr><esc>";  options.desc = "Clear search highlight"; }
+    # Better indenting — stay in visual mode after indent
+    { mode = "v"; key = "<"; action = "<gv"; options.desc = "Indent left"; }
+    { mode = "v"; key = ">"; action = ">gv"; options.desc = "Indent right"; }
       {
         mode = "n";
         key = "<leader>e";
