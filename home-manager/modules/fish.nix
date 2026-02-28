@@ -44,7 +44,7 @@ in
 
       # nrs = ''sudo nixos-rebuild switch'';
       #
-      nrs =  ''sudo nixos-rebuild switch --flake ~/nixos-dotfiles#jfsmb-nixos'';
+      nrs =  ''sudo nixos-rebuild switch --flake ~/nixos-config#jfsmb-nixos'';
 
       win = ''quickemu --vm ~/virtual_machines/windows-11.conf --display spice --width 1920 --height 1080'';
 
