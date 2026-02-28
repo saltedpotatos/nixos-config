@@ -72,7 +72,12 @@
           {
             home-manager.useGlobalPkgs = true;
             home-manager.backupFileExtension = "backup";
-            home-manager.users.michael = import ./home-manager/profiles/michael;
+            home-manager.users.michael = {
+	    	imports = [ 
+	    	nixvim.homeManagerModules.nixvim
+	    	./home-manager/profiles/michael
+	    	];
+	    };
           }
         ];
       };
