@@ -74,7 +74,7 @@
             home-manager.backupFileExtension = "backup";
             home-manager.users.michael = {
 	    	imports = [ 
-	    	nixvim.homeManagerModules.nixvim
+	    	nixvim.homeModules.nixvim
 	    	./home-manager/profiles/michael
 	    	];
 	    };

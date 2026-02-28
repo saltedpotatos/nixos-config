@@ -318,6 +318,7 @@
       # neo-tree is intentionally absent — mirrors your disabled.lua.
       mini = {
         enable = true;
+        mockDevIcons = true;
         modules = {
           # coding.mini-surround extra
           surround = { };
