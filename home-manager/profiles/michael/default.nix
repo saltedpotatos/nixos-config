@@ -34,6 +34,28 @@ user = {
   email = "michael@intheopen.dev";
 
   };
+      templates = {
+        draft_commit_description = ''
+          concat(
+            coalesce(description, default_commit_description, "\n"),
+            surround(
+              "\nJJ: This commit contains the following changes:\n", "",
+              indent("JJ:     ", diff.stat(72)),
+            ),
+            "\nJJ: ignore-rest\n",
+            diff.git(),
+          )
+        '';
+      };
+
+      # [[--scope]] becomes a list of attrsets
+      "--scope" = [
+        {
+          "--when".commands = [ "status" ];
+          ui.paginate = "never";
+        }
+      ];
+
       };
 
 
