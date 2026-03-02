@@ -24,10 +24,8 @@
     description = "Michael";
     extraGroups = [ "networkmanager" "wheel" "libvirtd" "gamemode" "dialout" ];
     packages = with pkgs; [
-      neovim
       flutter
       rustup
-      jujutsu
     ];
   };
 

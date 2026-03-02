@@ -32,7 +32,6 @@
   # Virtualization-related packages
   environment.systemPackages = with pkgs; [
     # VM management
-    virt-manager
     virt-viewer
 
     # SPICE for VMs

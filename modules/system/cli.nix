@@ -6,14 +6,8 @@
     # Terminal emulator
     kitty
 
-    # Terminal utilities
-    zellij
-
     # Clipboard tools
     xsel
     xclip
-
-    # Fish plugin
-    fishPlugins.fzf
   ];
 }

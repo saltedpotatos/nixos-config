@@ -17,7 +17,6 @@
   environment.systemPackages = with pkgs; [
     # Editors
     vim
-    neovim
     kdePackages.kate
 
     # Languages and compilers
@@ -26,7 +25,6 @@
 
     # Version control
     git
-    jujutsu
 
     # Nix tools
     nurl           # Generate Nix fetcher calls from URLs
