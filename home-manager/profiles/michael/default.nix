@@ -25,6 +25,12 @@
 
   programs.git.enable = true;
 
+  programs.ssh = {
+    enable = true;
+    enableDefaultConfig = false;
+    matchBlocks."*".extraOptions.IdentityAgent = "~/.1password/agent.sock";
+  };
+
   programs.jujutsu = {
     enable= true;
     settings = {
