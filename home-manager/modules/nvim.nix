@@ -136,21 +136,21 @@
       # ── Treesitter ────────────────────────────────────────────────────
       treesitter = {
         enable = true;
+        # Parsers managed by Nix — avoids runtime installs into the read-only store
+        grammarPackages = with pkgs.vimPlugins.nvim-treesitter.builtGrammars; [
+          bash c dart diff dockerfile
+          html javascript jsdoc
+          json json5 jsonc
+          lua luadoc luap
+          markdown markdown-inline
+          python query regex
+          rust scss toml
+          tsx typescript
+          vim vimdoc xml yaml
+        ];
         settings = {
           highlight.enable = true;
           indent.enable = true;
-          # Covers all lazyvim.json lang extras + LazyVim defaults
-          ensure_installed = [
-            "bash" "c" "dart" "diff" "dockerfile"
-            "html" "javascript" "jsdoc"
-            "json" "json5" "jsonc"
-            "lua" "luadoc" "luap"
-            "markdown" "markdown_inline"
-            "python" "query" "regex"
-            "rust" "scss" "toml"
-            "tsx" "typescript"
-            "vim" "vimdoc" "xml" "yaml"
-          ];
         };
       };
 
