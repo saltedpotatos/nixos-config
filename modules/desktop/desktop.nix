@@ -7,14 +7,19 @@
   # services.desktopManager.pantheon.enable = true;
 
   #Gnome
-   services.xserver.displayManager.gdm.enable = true;
-   services.desktopManager.gnome.enable = true;
+   # services.xserver.displayManager.gdm.enable = true;
+   # services.desktopManager.gnome.enable = true;
 
   # Enable SDDM display manager
-  # services.displayManager.sddm.enable = true;
+   services.displayManager.sddm = {
+    enable = true;
+    wayland.enable = true;
+    };
+
+services.displayManager.sddm.settings.General.DisplayServer = "wayland";
 
   # Enable KDE Plasma 6 desktop environment
-  # services.desktopManager.plasma6.enable = true;
+   services.desktopManager.plasma6.enable = true;
 
   # Desktop utilities and tools
   environment.systemPackages = with pkgs; [

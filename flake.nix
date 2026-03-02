@@ -31,8 +31,8 @@
           ./modules/system/cli.nix
           ./modules/system/locale.nix
           ./modules/system/nix.nix
-          ./modules/system/opengl.nix
           ./modules/system/services.nix
+          ./modules/system/peripherals.nix
 
           # Desktop modules
           ./modules/desktop/desktop.nix
