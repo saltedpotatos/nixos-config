@@ -4,10 +4,10 @@
   # Programming languages and compilers
   # programs.java.enable = true;
 
-  # Enable GPG agent with SSH support
+  # Enable GPG agent (SSH support disabled - using 1Password SSH agent instead)
   programs.gnupg.agent = {
     enable = true;
-    enableSSHSupport = true;
+    enableSSHSupport = false;
   };
 
   # Enable MTR (network diagnostic tool)
