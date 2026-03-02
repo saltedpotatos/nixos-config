@@ -55,12 +55,7 @@
             home-manager.useGlobalPkgs = true;
             home-manager.backupFileExtension = "backup";
             home-manager.extraSpecialArgs = {inherit inputs; };
-            home-manager.users.michael = {
-	    	imports = [ 
-	    	nixvim.homeModules.nixvim
-	    	./home-manager/profiles/michael
-	    	];
-	    };
+            home-manager.users.michael = import ./home-manager/profiles/jfsmb-nixos.nix;
           }
         ];
       };

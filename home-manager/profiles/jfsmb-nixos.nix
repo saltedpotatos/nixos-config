@@ -1,5 +1,8 @@
-{ pkgs, lib, inputs, ... }:
+{ config, pkgs, lib, inputs, ... }:
+
 let
+  dotfiles = "${config.home.homeDirectory}/nixos-dotfiles/dotfiles";
+  create_symlink = path: config.lib.file.mkOutOfStoreSymlink path;
   lock-false = {
     Value = false;
     Status = "locked";
@@ -12,8 +15,70 @@ let
     Value = "";
     Status = "locked";
   };
-in 
+in
+
 {
+  imports = [
+    inputs.nixvim.homeModules.nixvim
+    ../modules/fish.nix
+    ../modules/nvim.nix
+    ../modules/dotfiles.nix
+    ../modules/virt-manager.nix
+    ../modules/xdg.nix
+  ];
+
+  home.username = "michael";
+  home.homeDirectory = "/home/michael";
+
+  # Enable bash (required)
+  programs.bash = {
+   enable = true;
+  };
+
+  programs.git.enable = true;
+
+  programs.ssh = {
+    enable = true;
+    enableDefaultConfig = false;
+    matchBlocks."*".extraOptions.IdentityAgent = "~/.1password/agent.sock";
+  };
+
+  programs.jujutsu = {
+    enable= true;
+    settings = {
+
+user = {
+  name = "Michael";
+  email = "michael@intheopen.dev";
+
+  };
+      templates = {
+        draft_commit_description = ''
+          concat(
+            coalesce(description, default_commit_description, "\n"),
+            surround(
+              "\nJJ: This commit contains the following changes:\n", "",
+              indent("JJ:     ", diff.stat(72)),
+            ),
+            "\nJJ: ignore-rest\n",
+            diff.git(),
+          )
+        '';
+      };
+
+      # [[--scope]] becomes a list of attrsets
+      "--scope" = [
+        {
+          "--when".commands = [ "status" ];
+          ui.paginate = "never";
+        }
+      ];
+
+      };
+
+
+    };
+
   home.packages = with pkgs; [
     # Development tools
     direnv
@@ -72,17 +137,17 @@ in
         "browser.newtabpage.activity-stream.feeds.section.topstories" = lock-false;
         "browser.newtabpage.activity-stream.feeds.discoverystreamfeed" = lock-false; # This might be the "Popular" content
         "browser.newtabpage.activity-stream.feeds.topsites" = lock-false; # Disables popular/frequent sites
-        
+
         # Disable "Suggestions from the web" in the address bar (Firefox Suggest)
         "browser.urlbar.suggest.webResults" = lock-false;
         "browser.urlbar.suggest.sponsored" = lock-false;
-        
+
         # Disable general feature/extension recommendations
         "extensions.htmlaboutaddons.recommendations.enabled" = lock-false;
         "browser.discovery.enabled" = lock-false;
-        
+
         # Disable Pocket integration (often tied to "Recommended stories")
-        "browser.newtabpage.activity-stream.section.highlights.includePocket" = lock-false; 
+        "browser.newtabpage.activity-stream.section.highlights.includePocket" = lock-false;
       };
 
       # Get extension IDs from about:support
@@ -117,6 +182,6 @@ in
   #   polkitPolicyOwners = [ "michael" ];
   # };
 
+  # Home Manager state version
+  home.stateVersion = "25.11";
 }
-
-
