@@ -12,9 +12,9 @@
   };
 
 
-  hardware.opengl = {
+  hardware.graphics = {
     enable = true;
-    extraPackages = [ pkgs.mesa.drivers ];
+    extraPackages = [ pkgs.mesa ];
 
     ## radv: an open-source Vulkan driver from freedesktop
     # The default driver, works well with AMD GPUs

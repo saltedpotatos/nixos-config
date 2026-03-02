@@ -2,7 +2,7 @@
 
 {
   # Disable PulseAudio in favor of PipeWire
-  hardware.pulseaudio.enable = false;
+  services.pulseaudio.enable = false;
 
   # Enable RTKit for realtime scheduling
   security.rtkit.enable = true;

@@ -5,5 +5,5 @@
   programs.fish.enable = true;
 
   # Enable Bash completion
-  programs.bash.enableCompletion = true;
+  programs.bash.completion.enable = true;
 }

@@ -28,7 +28,7 @@ in { pkgs, lib, config, ... }: {
       '';
     };
 
-    hardware.opengl.enable = true;
+    hardware.graphics.enable = true;
     virtualisation.spiceUSBRedirection.enable = true;
   };
 }
