@@ -7,8 +7,8 @@
   # services.desktopManager.pantheon.enable = true;
 
   #Gnome
-   services.xserver.displayManager.lightdm.enable = true;
-   services.desktopManager.gdm.enable = true;
+   services.xserver.displayManager.gdm.enable = true;
+   services.desktopManager.gnome.enable = true;
 
   # Enable SDDM display manager
   # services.displayManager.sddm.enable = true;
