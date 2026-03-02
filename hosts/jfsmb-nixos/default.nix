@@ -17,6 +17,8 @@
 
   services.tailscale.enable = true;
 
+  services.xserver.videoDrivers = [ "amdgpu" ];
+
   # Define user account
   users.users.michael = {
     isNormalUser = true;

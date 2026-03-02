@@ -27,6 +27,11 @@
           # Host-specific configuration
           ./hosts/jfsmb-nixos
 
+          # Virtualization - imported early to ensure correct initrd module load order
+          # VFIO modules must load before amdgpu (see vfio.nix)
+          ./modules/virtualization/virtualization.nix
+          ./modules/virtualization/vfio.nix
+
           # System modules
           ./modules/system/audio.nix
           ./modules/system/boot.nix
@@ -38,10 +43,6 @@
 
           # Desktop modules
           ./modules/desktop/desktop.nix
-
-          # Virtualization
-          ./modules/virtualization/virtualization.nix
-          ./modules/virtualization/vfio.nix
 
           # Applications
           ./modules/applications/appcompat.nix
