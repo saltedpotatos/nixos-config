@@ -8,7 +8,6 @@
 
     # Terminal utilities
     zellij
-    grc
 
     # Clipboard tools
     xsel

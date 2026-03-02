@@ -3,14 +3,14 @@
 {
 
   #Elementary Installer
-  # services.xserver.displayManager.lightdm.enable = true;
-  # services.desktopManager.pantheon.enable = true;
+   services.xserver.displayManager.lightdm.enable = true;
+   services.desktopManager.pantheon.enable = true;
 
   # Enable SDDM display manager
-  services.displayManager.sddm.enable = true;
+  # services.displayManager.sddm.enable = true;
 
   # Enable KDE Plasma 6 desktop environment
-  services.desktopManager.plasma6.enable = true;
+  # services.desktopManager.plasma6.enable = true;
 
   # Desktop utilities and tools
   environment.systemPackages = with pkgs; [
@@ -26,13 +26,13 @@
     # networkmanagerapplet
 
     # KDE utilities
-    kdePackages.kwin
-    kdePackages.kpipewire
+    # kdePackages.kwin
+    # kdePackages.kpipewire
 
     # CoolerControl for fan/cooling management
-    coolercontrol.coolercontrol-gui
-    coolercontrol.coolercontrold
-    coolercontrol.coolercontrol-ui-data
+    # coolercontrol.coolercontrol-gui
+    # coolercontrol.coolercontrold
+    # coolercontrol.coolercontrol-ui-data
     # coolercontrol.coolercontrol-liqctld
   ];
 }

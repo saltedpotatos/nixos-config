@@ -25,47 +25,27 @@
           # Host-specific configuration
           ./hosts/jfsmb-nixos
 
-          # Core modules
-          ./modules/core/nix.nix
-          ./modules/core/boot.nix
-          # ./modules/core/networking.nix
-          ./modules/core/locale.nix
-          ./modules/core/cli.nix
-          ./modules/core/services.nix
-
-          # Hardware modules
-          ./modules/system/services.nix
+          # System modules
           ./modules/system/audio.nix
+          ./modules/system/boot.nix
+          ./modules/system/cli.nix
+          ./modules/system/locale.nix
+          ./modules/system/nix.nix
           ./modules/system/opengl.nix
-          # ./modules/hardware/peripherals.nix
+          ./modules/system/services.nix
 
           # Desktop modules
           ./modules/desktop/desktop.nix
-          # ./modules/desktop/hyprland.nix
-          # ./modules/desktop/xdg-portals.nix
-          # ./modules/desktop/screenshare.nix
-
-          # Services
-          # ./modules/services/avahi.nix
-          # ./modules/services/flatpak.nix
 
           # Virtualization
           ./modules/virtualization/virtualization.nix
           ./modules/virtualization/vfio.nix
 
-          # Gaming
-          # ./modules/gaming/gaming.nix
-
-          # Development
-          ./modules/development/development.nix
-          ./modules/development/shell.nix
-
-          # AI
-          # ./modules/ai/ollama.nix
-
           # Applications
-          # ./modules/applications/applications.nix
-          # ./modules/applications/multimedia.nix
+          ./modules/applications/appcompat.nix
+          ./modules/applications/development.nix
+          ./modules/applications/shell.nix
+          ./modules/applications/gaming.nix
 
           # Home Manager
           home-manager.nixosModules.home-manager

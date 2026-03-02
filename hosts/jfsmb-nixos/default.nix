@@ -24,7 +24,6 @@
     description = "Michael";
     extraGroups = [ "networkmanager" "wheel" "libvirtd" "gamemode" "dialout" ];
     packages = with pkgs; [
-      kdePackages.kate
       neovim
       flutter
       rustup
