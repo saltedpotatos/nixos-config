@@ -5,17 +5,6 @@ let
   dotfiles = ../../dotfiles;
 in
 {
-  # Neovim configuration
-  programs.neovim = {
-    enable = true;
-    defaultEditor = true;
-    viAlias = true;
-    vimAlias = true;
-    plugins = [
-      pkgs.vimPlugins.vim-nix
-    ];
-  };
-
   # Home Manager dotfile management
   # The primary way to manage plain files is through 'home.file'.
   home.file = {
