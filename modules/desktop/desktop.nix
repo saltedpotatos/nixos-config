@@ -3,8 +3,12 @@
 {
 
   #Elementary Installer
+  # services.xserver.displayManager.lightdm.enable = true;
+  # services.desktopManager.pantheon.enable = true;
+
+  #Gnome
    services.xserver.displayManager.lightdm.enable = true;
-   services.desktopManager.pantheon.enable = true;
+   services.desktopManager.gdm.enable = true;
 
   # Enable SDDM display manager
   # services.displayManager.sddm.enable = true;
