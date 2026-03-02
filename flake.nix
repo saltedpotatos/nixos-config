@@ -14,9 +14,11 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    claude-code.url = "github:sadjow/claude-code-nix";
+
   };
 
-  outputs = { self, nixpkgs, home-manager, nixvim, ... }@inputs: {
+  outputs = { self, nixpkgs, home-manager, nixvim, claude-code, ... }@inputs: {
     nixosConfigurations = {
       jfsmb-nixos = nixpkgs.lib.nixosSystem {
         system = "x86_64-linux";
