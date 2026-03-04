@@ -16,10 +16,26 @@
 
     claude-code.url = "github:sadjow/claude-code-nix";
 
+    disko = {
+      url = "github:nix-community/disko";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
   };
 
-  outputs = { self, nixpkgs, home-manager, nixvim, claude-code, ... }@inputs: {
+  outputs = { self, nixpkgs, home-manager, nixvim, claude-code, disko, ... }@inputs: {
     nixosConfigurations = {
+      zimaboard2 = nixpkgs.lib.nixosSystem {
+        system = "x86_64-linux";
+        specialArgs = { inherit inputs; };
+        modules = [
+          disko.nixosModules.disko
+          ./modules/system/locale.nix
+          ./modules/system/nix.nix
+          ./hosts/zimaboard2
+        ];
+      };
+
       jfsmb-nixos = nixpkgs.lib.nixosSystem {
         system = "x86_64-linux";
         specialArgs = { inherit inputs; };
