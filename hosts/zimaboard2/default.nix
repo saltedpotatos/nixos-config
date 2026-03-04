@@ -27,9 +27,7 @@
     description = "Michael";
     extraGroups = [ "networkmanager" "wheel" ];
     openssh.authorizedKeys.keys = [
-      # TODO: Add your SSH public key here
-      # Run `cat ~/.ssh/id_ed25519.pub` (or id_rsa.pub) on your local machine
-      # e.g. "ssh-ed25519 AAAA... michael@jfsmb-nixos"
+      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIFSfnRej21VLWwROuaG2u4Ww04WzKP7mciBNHaS+wQoa"
     ];
   };
 
