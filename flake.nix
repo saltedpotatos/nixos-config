@@ -32,6 +32,7 @@
           disko.nixosModules.disko
           ./modules/system/locale.nix
           ./modules/system/nix.nix
+          ./modules/system/smb.nix
           ./hosts/zimaboard2
         ];
       };
@@ -49,6 +50,7 @@
           ./modules/virtualization/vfio.nix
 
           # System modules
+          ./modules/system/smb.nix
           ./modules/system/audio.nix
           ./modules/system/boot.nix
           ./modules/system/cli.nix
