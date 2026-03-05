@@ -20,7 +20,7 @@
   };
 
   services.tailscale.enable = true;
-
+  security.sudo.wheelNeedsPassword = false;
   users.users.michael = {
     isNormalUser = true;
     shell = pkgs.fish;
