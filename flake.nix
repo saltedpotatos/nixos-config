@@ -26,15 +26,21 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    sops-nix = {
+      url = "github:Mic92/sops-nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
   };
 
-  outputs = { self, nixpkgs, home-manager, nixvim, claude-code, disko, nixflix, ... }@inputs: {
+  outputs = { self, nixpkgs, home-manager, nixvim, claude-code, disko, nixflix, sops-nix, ... }@inputs: {
     nixosConfigurations = {
       zimaboard2 = nixpkgs.lib.nixosSystem {
         system = "x86_64-linux";
         specialArgs = { inherit inputs; };
         modules = [
           disko.nixosModules.disko
+          sops-nix.nixosModules.sops
           ./modules/system/locale.nix
           ./modules/system/nix.nix
           ./modules/system/smb.nix

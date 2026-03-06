@@ -1,0 +1,8 @@
+keys:
+  - &zimaboard2 age1xjnyufww37f6tf25pqvm4yvms6e4t9xyuf8v2pj3jlmz65uc3c2sxjl9gk
+
+creation_rules:
+  - path_regex: hosts/zimaboard2/secrets\.yaml$
+    key_groups:
+      - age:
+          - *zimaboard2

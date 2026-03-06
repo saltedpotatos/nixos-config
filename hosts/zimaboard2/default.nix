@@ -1,11 +1,14 @@
-{ config, pkgs, ... }:
+{ config, pkgs, inputs, ... }:
 
 {
   imports = [
     ./hardware-configuration.nix
     ./disk-config.nix
-    nixflix.nixosModules.default
+    inputs.nixflix.nixosModules.default
   ];
+
+  sops.defaultSopsFile = ./secrets.yaml;
+  sops.age.keyFile = "/var/lib/sops-nix/key.txt";
 
   networking.hostName = "zimaboard2";
   networking.networkmanager.enable = true;
@@ -40,8 +43,6 @@
 
   programs.fish.enable = true;
 
-
-{
   sops.secrets = {
     "sonarr/api_key" = {};
     "sonarr/password" = {};
@@ -101,7 +102,7 @@
 
     recyclarr = {
       enable = true;
-      cleanupUnmanagedProfiles = true;
+      cleanupUnmanagedProfiles.enable = true;
     };
 
     lidarr = {
@@ -134,7 +135,7 @@
       };
     };
 
-    sabnzbd = {
+    usenetClients.sabnzbd = {
       enable = true;
 
       settings = {
@@ -204,9 +205,6 @@
       };
     };
   };
-}
-
-
 
   system.stateVersion = "25.11";
 }
