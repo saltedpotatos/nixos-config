@@ -21,9 +21,14 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    nixflix = {
+      url = "github:kiriwalawren/nixflix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
   };
 
-  outputs = { self, nixpkgs, home-manager, nixvim, claude-code, disko, ... }@inputs: {
+  outputs = { self, nixpkgs, home-manager, nixvim, claude-code, disko, nixflix, ... }@inputs: {
     nixosConfigurations = {
       zimaboard2 = nixpkgs.lib.nixosSystem {
         system = "x86_64-linux";
