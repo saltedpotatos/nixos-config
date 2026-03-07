@@ -14,6 +14,29 @@
   networking.networkmanager.enable = true;
   networking.nameservers = [ "100.100.100.100" "1.1.1.1" "8.8.8.8" ];
   networking.search = [ "leopard-elevator.ts.net" ];
+  networking.nftables = {
+    enable = true;
+    tables."mullvad-tailscale" = {
+      family = "inet";
+      content = ''
+        chain prerouting {
+          type filter hook prerouting priority -100; policy accept;
+          ip saddr 100.64.0.0/10 ct mark set 0x00000f41 meta mark set 0x6d6f6c65;
+          udp dport 41641 ct mark set 0x00000f41 meta mark set 0x6d6f6c65;
+          # Allow incoming UDP on Tailscale port to bypass Mullvad
+          udp dport 41641 ct mark set 0x00000f41 meta mark set 0x6d6f6c65;
+        }
+
+        chain outgoing {
+          type route hook output priority -100; policy accept;
+          meta mark 0x80000 ct mark set 0x00000f41 meta mark set 0x6d6f6c65;
+          ip daddr 100.64.0.0/10 ct mark set 0x00000f41 meta mark set 0x6d6f6c65;
+          # Allow outgoing UDP from Tailscale port to bypass Mullvad
+          udp sport 41641 ct mark set 0x00000f41 meta mark set 0x6d6f6c65;
+        }
+      '';
+    };
+  };
 
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
