@@ -57,8 +57,8 @@
 
           # Virtualization - imported early to ensure correct initrd module load order
           # VFIO modules must load before amdgpu (see vfio.nix)
-          ./modules/virtualization/virtualization.nix
-          ./modules/virtualization/vfio.nix
+          # ./modules/virtualization/virtualization.nix
+          # ./modules/virtualization/vfio.nix
 
           # System modules
           ./modules/system/smb.nix
