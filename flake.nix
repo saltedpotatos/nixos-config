@@ -78,6 +78,7 @@
           ./modules/applications/development.nix
           ./modules/applications/shell.nix
           ./modules/applications/gaming.nix
+          ./modules/applications/vpn.nix
 
           # Home Manager
           home-manager.nixosModules.home-manager
