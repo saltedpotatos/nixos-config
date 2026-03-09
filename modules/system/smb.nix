@@ -12,7 +12,7 @@
     fsType = "cifs";
     options = [
       "credentials=/etc/smb-credentials"
-      "uid=1000"
+      "uid=0"
       "gid=169"
       "dir_mode=0775"
       "file_mode=0664"
