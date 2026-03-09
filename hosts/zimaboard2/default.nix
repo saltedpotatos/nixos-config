@@ -62,6 +62,8 @@
     git
     htop
     fish
+    neovim
+    sops
   ];
 
   programs.fish.enable = true;
@@ -108,7 +110,7 @@
     postgres.enable = true;
 
     sonarr = {
-      enable = true;
+      enable = false;
       config = {
         apiKey = {_secret = config.sops.secrets."sonarr/api_key".path;};
         hostConfig.password = {_secret = config.sops.secrets."sonarr/password".path;};
@@ -116,7 +118,7 @@
     };
 
     radarr = {
-      enable = true;
+      enable = false;
       config = {
         apiKey = {_secret = config.sops.secrets."radarr/api_key".path;};
         hostConfig.password = {_secret = config.sops.secrets."radarr/password".path;};
@@ -124,12 +126,12 @@
     };
 
     recyclarr = {
-      enable = true;
+      enable = false;
       cleanupUnmanagedProfiles.enable = true;
     };
 
     lidarr = {
-      enable = true;
+      enable = false;
       config = {
         apiKey = {_secret = config.sops.secrets."lidarr/api_key".path;};
         hostConfig.password = {_secret = config.sops.secrets."lidarr/password".path;};
@@ -137,7 +139,7 @@
     };
 
     prowlarr = {
-      enable = true;
+      enable = false;
       config = {
         apiKey = {_secret = config.sops.secrets."prowlarr/api_key".path;};
         hostConfig.password = {_secret = config.sops.secrets."prowlarr/password".path;};
@@ -159,7 +161,7 @@
     };
 
     usenetClients.sabnzbd = {
-      enable = true;
+      enable = false;
 
       settings = {
         misc = {
@@ -208,7 +210,7 @@
     };
 
     jellyseerr = {
-      enable = true;
+      enable = false;
       apiKey = {_secret = config.sops.secrets."jellyseerr/api_key".path;};
     };
 
