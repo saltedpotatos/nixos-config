@@ -216,8 +216,9 @@
 
     mullvad = {
       enable = true;
+      autoConnect = true;
       accountNumber = {_secret = config.sops.secrets.mullvad-account-number.path;};
-      location = ["us" "nyc"];
+      location = [];
       dns = [
         "94.140.14.14"
         "94.140.15.15"
