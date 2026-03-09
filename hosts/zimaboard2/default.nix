@@ -232,5 +232,10 @@
     };
   };
 
+  systemd.services.nixflix-setup-dirs = {
+    after = [ "mnt-data.mount" ];
+    requires = [ "mnt-data.mount" ];
+  };
+
   system.stateVersion = "25.11";
 }
