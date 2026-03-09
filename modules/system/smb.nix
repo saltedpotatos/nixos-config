@@ -16,9 +16,7 @@
       "gid=100"
       "vers=3.0"
       "_netdev"
-      "x-systemd.automount"
       "nofail"
-      "x-systemd.idle-timeout=60"
     ];
   };
 }
