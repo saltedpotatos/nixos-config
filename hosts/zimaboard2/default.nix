@@ -14,31 +14,31 @@
   networking.networkmanager.enable = true;
   networking.nameservers = [ "100.100.100.100" "1.1.1.1" "8.8.8.8" ];
   networking.search = [ "leopard-elevator.ts.net" ];
-  networking.nftables = {
-    enable = true;
-    tables."mullvad-tailscale" = {
-      family = "inet";
-      content = ''
-        chain prerouting {
-          type filter hook prerouting priority -100; policy accept;
-          ip saddr 100.64.0.0/10 ct mark set 0x00000f41 meta mark set 0x6d6f6c65;
-          udp dport 41641 ct mark set 0x00000f41 meta mark set 0x6d6f6c65;
-          # Allow incoming UDP on Tailscale port to bypass Mullvad
-          udp dport 41641 ct mark set 0x00000f41 meta mark set 0x6d6f6c65;
-        }
-
-        chain outgoing {
-          type route hook output priority -100; policy accept;
-          meta mark 0x80000 ct mark set 0x00000f41 meta mark set 0x6d6f6c65;
-          ip daddr 100.64.0.0/10 ct mark set 0x00000f41 meta mark set 0x6d6f6c65;
-          # Allow outgoing UDP from Tailscale port to bypass Mullvad
-          udp sport 41641 ct mark set 0x00000f41 meta mark set 0x6d6f6c65;
-          # Bypass VPN for Jellyfin (uid 146)
-          meta skuid 146 ct mark set 0x00000f41 meta mark set 0x6d6f6c65;
-        }
-      '';
-    };
-  };
+  # networking.nftables = {
+  #   enable = true;
+  #   tables."mullvad-tailscale" = {
+  #     family = "inet";
+  #     content = ''
+  #       chain prerouting {
+  #         type filter hook prerouting priority -100; policy accept;
+  #         ip saddr 100.64.0.0/10 ct mark set 0x00000f41 meta mark set 0x6d6f6c65;
+  #         udp dport 41641 ct mark set 0x00000f41 meta mark set 0x6d6f6c65;
+  #         # Allow incoming UDP on Tailscale port to bypass Mullvad
+  #         udp dport 41641 ct mark set 0x00000f41 meta mark set 0x6d6f6c65;
+  #       }
+  #
+  #       chain outgoing {
+  #         type route hook output priority -100; policy accept;
+  #         meta mark 0x80000 ct mark set 0x00000f41 meta mark set 0x6d6f6c65;
+  #         ip daddr 100.64.0.0/10 ct mark set 0x00000f41 meta mark set 0x6d6f6c65;
+  #         # Allow outgoing UDP from Tailscale port to bypass Mullvad
+  #         udp sport 41641 ct mark set 0x00000f41 meta mark set 0x6d6f6c65;
+  #         # Bypass VPN for Jellyfin (uid 146)
+  #         meta skuid 146 ct mark set 0x00000f41 meta mark set 0x6d6f6c65;
+  #       }
+  #     '';
+  #   };
+  # };
 
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
@@ -71,7 +71,8 @@
     fish
     neovim
     sops
-    mullvad
+    # mullvad
+    inputs.tsnsrv.packages.${pkgs.system}.tsnsrv
   ];
 
   programs.fish.enable = true;
@@ -81,27 +82,27 @@
     "mullvad-account-number" = {};
   };
 
-  nixflix = {
-    enable = true;
-    mediaUsers = ["michael"];
-
-    mullvad = {
-      enable = true;
-      autoConnect = true;
-      accountNumber = {_secret = config.sops.secrets.mullvad-account-number.path;};
-      location = [];
-      dns = [
-        "94.140.14.14"
-        "94.140.15.15"
-        "76.76.2.2"
-        "76.76.10.2"
-      ];
-      killSwitch = {
-        enable = true;
-        allowLan = true;
-      };
-    };
-  };
+  # nixflix = {
+  #   enable = true;
+  #   mediaUsers = ["michael"];
+  #
+  #   mullvad = {
+  #     enable = true;
+  #     autoConnect = true;
+  #     accountNumber = {_secret = config.sops.secrets.mullvad-account-number.path;};
+  #     location = [];
+  #     dns = [
+  #       "94.140.14.14"
+  #       "94.140.15.15"
+  #       "76.76.2.2"
+  #       "76.76.10.2"
+  #     ];
+  #     killSwitch = {
+  #       enable = true;
+  #       allowLan = true;
+  #     };
+  #   };
+  # };
 
   system.stateVersion = "25.11";
 }
