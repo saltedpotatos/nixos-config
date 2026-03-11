@@ -33,6 +33,8 @@
           ip daddr 100.64.0.0/10 ct mark set 0x00000f41 meta mark set 0x6d6f6c65;
           # Allow outgoing UDP from Tailscale port to bypass Mullvad
           udp sport 41641 ct mark set 0x00000f41 meta mark set 0x6d6f6c65;
+          # Bypass VPN for Jellyfin (uid 146)
+          meta skuid 146 ct mark set 0x00000f41 meta mark set 0x6d6f6c65;
         }
       '';
     };
