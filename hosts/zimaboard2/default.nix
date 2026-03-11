@@ -41,6 +41,11 @@
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
 
+  services.jellyfin = {
+    enable = true;
+    openFirewall = true;
+  };
+  users.users.jellyfin.uid = 146;
   services.openssh = {
     enable = true;
     settings.PasswordAuthentication = false;
@@ -76,20 +81,7 @@
 
   nixflix = {
     enable = true;
-    mediaDir = "/mnt/data/media";
-    stateDir = "/mnt/data/.state";
     mediaUsers = ["michael"];
-
-    jellyfin = {
-      enable = true;
-      users = {
-        michael = {
-          mutable = false;
-          policy.isAdministrator = true;
-          password = {_secret = config.sops.secrets."jellyfin/michael_password".path;};
-        };
-      };
-    };
 
     mullvad = {
       enable = true;
