@@ -1,15 +1,6 @@
 { config, pkgs, ... }:
 
 {
-  # sphinx 9.1.0 dropped Python 3.11 support but is still pulled in transitively
-  # by freecad → cherrypy → inflect. Override to allow evaluation to proceed.
-  # freecad transitively pulls in sphinx 9.1.0 (via cherrypy → inflect),
-  # which dropped Python 3.11 support. man-db's requiredPythonModules traversal
-  # forces outPath on sphinx and triggers the throw. Disable man-db caching
-  # as a workaround until nixpkgs fixes the inflect/sphinx dependency.
-  # 'man <cmd>' still works; only 'apropos'/'whatis' lose their index.
-  documentation.man.man-db.enable = false;
-
   imports = [
     ./hardware-configuration.nix
   ];
@@ -43,7 +34,10 @@
     packages = with pkgs; [
       flutter
       rustup
-      freecad
+      # freecad: disabled — nixpkgs-unstable bug: inflect incorrectly propagates
+      # sphinx 9.1.0 at runtime, which dropped Python 3.11 support. Triggers
+      # evaluation failures in dbus, man-db, and other Python closure traversals.
+      # Re-enable once https://github.com/NixOS/nixpkgs/issues/<issue> is fixed.
     ];
   };
 
