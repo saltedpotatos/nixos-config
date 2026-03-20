@@ -140,7 +140,7 @@
         grammarPackages = with pkgs.vimPlugins.nvim-treesitter.builtGrammars; [
           bash c dart diff dockerfile
           html javascript jsdoc
-          json json5 jsonc
+          json json5
           lua luadoc luap
           markdown markdown-inline
           python query regex
