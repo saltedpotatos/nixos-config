@@ -40,7 +40,7 @@
     spice-gtk
 
     # File sharing and utilities
-    samba4Full
+    samba
     libguestfs
     guestfs-tools
     ncdu # Disk usage analyzer
