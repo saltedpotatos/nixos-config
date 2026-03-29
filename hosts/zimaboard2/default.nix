@@ -71,6 +71,7 @@
     fish
     neovim
     sops
+    forgejo
     # mullvad
     inputs.tsnsrv.packages.${pkgs.system}.tsnsrv
   ];
