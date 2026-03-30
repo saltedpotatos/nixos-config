@@ -65,6 +65,18 @@
     ];
   };
 
+  services.forgejo = {
+    enable = true;
+    settings.server = {
+      DOMAIN = "zimaboard2.leopard-elevator.ts.net";
+      HTTP_ADDR = "0.0.0.0";
+      HTTP_PORT = 3000;
+      ROOT_URL = "http://zimaboard2.leopard-elevator.ts.net:3000/";
+    };
+  };
+
+  networking.firewall.allowedTCPPorts = [ 3000 ];
+
   environment.systemPackages = with pkgs; [
     git
     htop
