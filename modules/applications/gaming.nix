@@ -75,6 +75,8 @@
 
     # Additional utilities
     quickemu # Simple VM manager
+
+    runelite
   ];
 
   # GameCube controller hardware support (commented out, enable if needed)
