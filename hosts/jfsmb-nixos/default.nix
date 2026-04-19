@@ -34,6 +34,7 @@
     packages = with pkgs; [
       flutter
       rustup
+      ghostty
       # freecad: disabled — nixpkgs-unstable bug: inflect incorrectly propagates
       # sphinx 9.1.0 at runtime, which dropped Python 3.11 support. Triggers
       # evaluation failures in dbus, man-db, and other Python closure traversals.
