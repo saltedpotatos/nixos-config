@@ -10,7 +10,7 @@
     extraPackages = with pkgs; [
       stylua
       prettierd
-      nodePackages.prettier
+      prettier
       ripgrep # for telescope live_grep
     ];
 
