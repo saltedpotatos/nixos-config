@@ -31,9 +31,14 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    tsnsrv = {
+      url = "github:boinkor-net/tsnsrv";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
   };
 
-  outputs = { self, nixpkgs, home-manager, nixvim, claude-code, disko, nixflix, sops-nix, ... }@inputs: {
+  outputs = { self, nixpkgs, home-manager, nixvim, claude-code, disko, nixflix, sops-nix, tsnsrv, ... }@inputs: {
     nixosConfigurations = {
       zimaboard2 = nixpkgs.lib.nixosSystem {
         system = "x86_64-linux";
@@ -41,6 +46,7 @@
         modules = [
           disko.nixosModules.disko
           sops-nix.nixosModules.sops
+          tsnsrv.nixosModules.default
           ./modules/system/locale.nix
           ./modules/system/nix.nix
           ./modules/system/smb.nix
