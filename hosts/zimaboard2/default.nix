@@ -54,6 +54,10 @@
   };
 
   services.tailscale.enable = true;
+
+services.tsnsrv = {
+enable = true;
+};
   security.sudo.wheelNeedsPassword = false;
   users.users.michael = {
     isNormalUser = true;
