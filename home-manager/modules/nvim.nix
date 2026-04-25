@@ -172,10 +172,7 @@
             "gai" = { action = "incoming_calls";  desc = "C[a]lls Incoming"; };
             "gao" = { action = "outgoing_calls";  desc = "C[a]lls Outgoing"; };
           };
-          # Actions map to vim.diagnostic.<action>
           diagnostic = {
-            "]d" = { action = "goto_next"; desc = "Next Diagnostic"; };
-            "[d" = { action = "goto_prev"; desc = "Prev Diagnostic"; };
           };
         };
 
@@ -565,17 +562,23 @@
       { mode = "n"; key = "<leader>cd";
         action.__raw = "function() vim.diagnostic.open_float() end";
         options.desc = "Line Diagnostics"; }
+      { mode = "n"; key = "]d";
+        action.__raw = "function() vim.diagnostic.jump({ count = 1, float = true }) end";
+        options.desc = "Next Diagnostic"; }
+      { mode = "n"; key = "[d";
+        action.__raw = "function() vim.diagnostic.jump({ count = -1, float = true }) end";
+        options.desc = "Prev Diagnostic"; }
       { mode = "n"; key = "]e";
-        action.__raw = "function() vim.diagnostic.goto_next({ severity = vim.diagnostic.severity.ERROR }) end";
+        action.__raw = "function() vim.diagnostic.jump({ count = 1, float = true, severity = vim.diagnostic.severity.ERROR }) end";
         options.desc = "Next Error"; }
       { mode = "n"; key = "[e";
-        action.__raw = "function() vim.diagnostic.goto_prev({ severity = vim.diagnostic.severity.ERROR }) end";
+        action.__raw = "function() vim.diagnostic.jump({ count = -1, float = true, severity = vim.diagnostic.severity.ERROR }) end";
         options.desc = "Prev Error"; }
       { mode = "n"; key = "]w";
-        action.__raw = "function() vim.diagnostic.goto_next({ severity = vim.diagnostic.severity.WARN }) end";
+        action.__raw = "function() vim.diagnostic.jump({ count = 1, float = true, severity = vim.diagnostic.severity.WARN }) end";
         options.desc = "Next Warning"; }
       { mode = "n"; key = "[w";
-        action.__raw = "function() vim.diagnostic.goto_prev({ severity = vim.diagnostic.severity.WARN }) end";
+        action.__raw = "function() vim.diagnostic.jump({ count = -1, float = true, severity = vim.diagnostic.severity.WARN }) end";
         options.desc = "Prev Warning"; }
 
       # ── UI toggles ───────────────────────────────────────────────────
