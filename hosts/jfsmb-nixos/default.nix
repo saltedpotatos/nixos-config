@@ -37,6 +37,7 @@
       ghostty
       freecad
       just
+      hurl
     ];
   };
 
