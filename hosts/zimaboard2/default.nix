@@ -55,9 +55,19 @@
 
   services.tailscale.enable = true;
 
-services.tsnsrv = {
-enable = true;
-};
+  services.tsnsrv = {
+    enable = true;
+    defaults = {
+      authKeyPath = config.sops.secrets."tsnsrv-auth-key".path;
+      tsnetVerbose = true;
+    };
+    services.jellyfin = {
+      toURL = "http://localhost:8096";
+    };
+    services.forgejo = {
+      toURL = "http://localhost:3000";
+    };
+  };
   security.sudo.wheelNeedsPassword = false;
   users.users.michael = {
     isNormalUser = true;
@@ -97,6 +107,7 @@ enable = true;
   sops.secrets = {
     "jellyfin/michael_password" = {};
     "mullvad-account-number" = {};
+    "tsnsrv-auth-key" = {};
   };
 
   # nixflix = {
