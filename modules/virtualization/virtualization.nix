@@ -29,6 +29,13 @@
   # Enable SPICE USB redirection
   virtualisation.spiceUSBRedirection.enable = true;
 
+  # Enable Podman
+  virtualisation.podman = {
+    enable = true;
+    dockerCompat = true;
+    defaultNetwork.settings.dns_enabled = true;
+  };
+
   # Virtualization-related packages
   environment.systemPackages = with pkgs; [
     # VM management
