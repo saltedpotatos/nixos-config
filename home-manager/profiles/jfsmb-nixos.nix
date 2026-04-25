@@ -81,7 +81,7 @@ in
     # Development tools
     direnv
     devenv
-    inputs.claude-code.packages.${pkgs.system}.default
+    inputs.claude-code.packages.${pkgs.stdenv.hostPlatform.system}.default
 
     # Gaming/Input utilities
     jstest-gtk

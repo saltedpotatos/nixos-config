@@ -99,7 +99,7 @@
     sops
     forgejo
     # mullvad
-    inputs.tsnsrv.packages.${pkgs.system}.tsnsrv
+    inputs.tsnsrv.packages.${pkgs.stdenv.hostPlatform.system}.tsnsrv
   ];
 
   programs.fish.enable = true;
