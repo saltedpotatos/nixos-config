@@ -46,12 +46,10 @@ in
   programs.jujutsu = {
     enable= true;
     settings = {
-
-user = {
-  name = "Michael";
-  email = "michael@intheopen.dev";
-
-  };
+      user = {
+        name = "Michael";
+        email = "michael@intheopen.dev";
+      };
       templates = {
         draft_commit_description = ''
           concat(
