@@ -46,6 +46,9 @@
     spice-protocol
     spice-gtk
 
+    # Container tools
+    podman-compose
+
     # File sharing and utilities
     samba
     libguestfs
