@@ -41,7 +41,6 @@
   outputs = { self, nixpkgs, home-manager, nixvim, claude-code, disko, nixflix, sops-nix, tsnsrv, ... }@inputs: {
     nixosConfigurations = {
       zimaboard2 = nixpkgs.lib.nixosSystem {
-        system = "x86_64-linux";
         specialArgs = { inherit inputs; };
         modules = [
           disko.nixosModules.disko
@@ -55,7 +54,6 @@
       };
 
       jfsmb-nixos = nixpkgs.lib.nixosSystem {
-        system = "x86_64-linux";
         specialArgs = { inherit inputs; };
         modules = [
           # Host-specific configuration

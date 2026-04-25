@@ -64,7 +64,7 @@
 
     # Event viewers for debugging input
     wev           # Wayland event viewer
-    xorg.xev      # X11 event viewer
+    xev           # X11 event viewer
 
     # Notifications
     mako          # Notification daemon for Discord notifications on Wayland
