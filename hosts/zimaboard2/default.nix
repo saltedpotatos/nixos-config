@@ -62,7 +62,7 @@
       tsnetVerbose = true;
     };
     services.jellyfin = {
-      toURL = "http://localhost:8096";
+      toURL = "http://127.0.0.1:8096";
     };
     services.forgejo = {
       toURL = "http://localhost:3000";
@@ -82,10 +82,10 @@
   services.forgejo = {
     enable = true;
     settings.server = {
-      DOMAIN = "zimaboard2.leopard-elevator.ts.net";
+      DOMAIN = "forgejo.leopard-elevator.ts.net";
       HTTP_ADDR = "0.0.0.0";
       HTTP_PORT = 3000;
-      ROOT_URL = "http://zimaboard2.leopard-elevator.ts.net:3000/";
+      ROOT_URL = "https://forgejo.leopard-elevator.ts.net/";
     };
   };
 
