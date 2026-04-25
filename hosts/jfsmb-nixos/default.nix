@@ -36,6 +36,7 @@
       rustup
       ghostty
       freecad
+      just
     ];
   };
 
