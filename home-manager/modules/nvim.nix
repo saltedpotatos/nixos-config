@@ -62,6 +62,18 @@
       wrap = false;
     };
 
+    # ── Diagnostics ─────────────────────────────────────────────────────
+    diagnostics = {
+      underline = true;
+      virtual_text = {
+        spacing = 4;
+        prefix = "●";
+      };
+      signs = true;
+      update_in_insert = false;
+      severity_sort = true;
+    };
+
     # ── Colorscheme (LazyVim default) ─────────────────────────────────
     colorschemes.tokyonight = {
       enable = true;
@@ -266,6 +278,10 @@
             "<C-Space>".__raw = "cmp.mapping.complete()";
             "<C-e>".__raw = "cmp.mapping.abort()";
             "<CR>".__raw = "cmp.mapping.confirm({ select = true })";
+            "<C-n>".__raw = "cmp.mapping.select_next_item()";
+            "<C-p>".__raw = "cmp.mapping.select_prev_item()";
+            "<Down>".__raw = "cmp.mapping.select_next_item()";
+            "<Up>".__raw = "cmp.mapping.select_prev_item()";
             "<Tab>".__raw = ''
               cmp.mapping(function(fallback)
                 local has_words_before = function()
