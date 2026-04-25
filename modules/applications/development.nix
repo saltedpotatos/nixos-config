@@ -13,6 +13,9 @@
   # Enable MTR (network diagnostic tool)
   programs.mtr.enable = true;
 
+  # Make native libraries discoverable by pkg-config (needed for Flutter Linux builds)
+  environment.sessionVariables.PKG_CONFIG_PATH = "${pkgs.libsecret.dev}/lib/pkgconfig";
+
   # Development tools, languages, and utilities
   environment.systemPackages = with pkgs; [
     # Editors
@@ -44,5 +47,9 @@
     multipath-tools
     parted
     busybox
+    pkg-config
+
+    # Flutter dependencies
+    libsecret
   ];
 }
