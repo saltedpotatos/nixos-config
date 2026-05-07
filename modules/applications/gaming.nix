@@ -53,7 +53,6 @@
 
     # Communication
     discord        # Voice chat (links may not open in FF, Krisp won't work)
-    discord-canary # Canary version with better Wayland screenshare support
 
     # Streaming and recording
     obs-studio # Open Broadcaster Software for streaming/recording
