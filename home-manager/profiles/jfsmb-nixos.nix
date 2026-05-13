@@ -30,6 +30,10 @@ in
   home.username = "michael";
   home.homeDirectory = "/home/michael";
 
+  # Let standalone `dart` find the Flutter SDK (e.g. `dart run build_runner`)
+  # without going through the `flutter` wrapper.
+  home.sessionVariables.FLUTTER_ROOT = "${pkgs.flutter}";
+
   # Enable bash (required)
   programs.bash = {
    enable = true;
