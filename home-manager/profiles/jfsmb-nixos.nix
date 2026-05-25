@@ -107,6 +107,8 @@ in
 
   ];
 
+  programs.direnv.enable = true;
+
   programs.firefox = {
     enable = true;
     configPath = "${config.xdg.configHome}/mozilla/firefox";
