@@ -38,6 +38,7 @@
       freecad
       just
       hurl
+      makemkv
     ];
   };
 
