@@ -81,6 +81,11 @@
 
   services.forgejo = {
     enable = true;
+    package = pkgs.forgejo;
+    dump = {
+      enable = true;
+      type = "tar.zst";
+    };
     settings.server = {
       DOMAIN = "forgejo.leopard-elevator.ts.net";
       HTTP_ADDR = "0.0.0.0";
@@ -88,6 +93,28 @@
       ROOT_URL = "https://forgejo.leopard-elevator.ts.net/";
     };
   };
+
+  # forgejo runs its dump to the local stateDir (so systemd-tmpfiles keeps
+  # ownership and the 4w prune working on ext4), then hands the finished
+  # archive off to the NAS and prunes the NAS copies itself. If the share is
+  # down the archive simply stays local and gets swept up by the next
+  # successful run (and nothing is pruned, since we can't see the share).
+  users.users.forgejo.extraGroups = [ "nas" ];
+
+  systemd.services.forgejo-dump.serviceConfig.ExecStartPost =
+    pkgs.writeShellScript "forgejo-dump-to-nas" ''
+      set -euo pipefail
+      dest=/mnt/data/backups/forgejo
+      keepDays=90
+      ${pkgs.util-linux}/bin/mountpoint -q /mnt/data || exit 0
+      ${pkgs.coreutils}/bin/mkdir -p "$dest"
+      shopt -s nullglob
+      for f in /var/lib/forgejo/dump/forgejo-dump-*; do
+        ${pkgs.coreutils}/bin/mv -- "$f" "$dest/"
+      done
+      ${pkgs.findutils}/bin/find "$dest" -maxdepth 1 -type f \
+        -name 'forgejo-dump-*' -mtime +"$keepDays" -delete
+    '';
 
   networking.firewall.allowedTCPPorts = [ 3000 ];
 
