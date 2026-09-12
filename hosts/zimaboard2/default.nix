@@ -120,6 +120,7 @@
 
   environment.systemPackages = with pkgs; [
     git
+    jujutsu
     htop
     fish
     neovim
